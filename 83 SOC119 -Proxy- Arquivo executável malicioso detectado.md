@@ -31,7 +31,7 @@ Ao assumir o alerta na fila de monitoramento (`LetsDefend > Monitoramento > Cana
 * Nas abas **Processos** e **Histórico do navegador** (`LetsDefend > Segurança de Endpoint > SusieHost`), o agente local constava como **`Agent Down`**, sem registros de processos ativos ou histórico de navegação capturados localmente.
 * Diante da indisponibilidade do agente no endpoint, a investigação prosseguiu pela correlação de logs de rede e inteligência de ameaças.
 
-![Endpoint SusieHost](COLE_AQUI_O_LINK_DO_PRINT_DO_ENDPOINT)
+<img width="1803" height="782" alt="Captura de tela 2026-12-16 103605" src="https://github.com/user-attachments/assets/64b783c8-d158-4bfe-9e75-bf89c3f5e4b7" />
 
 ---
 
