@@ -88,9 +88,9 @@ Com a comprovação de que o acesso à URL oficial do WinRAR representa uma ativ
 | **Endereço IP** | `51.195.68.163` | Servidor oficial hospedeiro do WinRAR |
 
 ---
-<img width="1579" height="672" alt="Captura de tela 2026-12-16 115336" src="https://github.com/user-attachments/assets/04060eb2-2583-4e27-b77f-44b3cda95840" />
-<img width="1551" height="506" alt="Captura de tela 2026-12-16 115359" src="https://github.com/user-attachments/assets/528fa310-7457-4fc2-9dff-6782e2a06c46" />
-<img width="1555" height="477" alt="Captura de tela 2026-12-16 115413" src="https://github.com/user-attachments/assets/a800a97f-8613-4a41-a8b5-04eba3192501" />
+<img width="1579" height="672" alt="Captura de tela 2026-12-16 115336" src="https://github.com/user-attachments/assets/e3a16762-3228-47e1-9c3f-968bdaea4f82" />
+<img width="1551" height="322" alt="Captura de tela 2026-12-16 115359" src="https://github.com/user-attachments/assets/18003376-e0f3-4f83-bf1f-cfa8f7c226e9" />
+<img width="1555" height="291" alt="Captura de tela 2026-12-16 115413" src="https://github.com/user-attachments/assets/61fea99b-f385-4322-bb4c-6d910febd899" />
 
 
 > [!IMPORTANT]
