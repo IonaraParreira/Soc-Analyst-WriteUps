@@ -32,6 +32,7 @@ Ao assumir o alerta na fila de monitoramento (`LetsDefend > Monitoramento > Cana
 * Diante da indisponibilidade do agente no endpoint, a investigação prosseguiu pela correlação de logs de rede e inteligência de ameaças.
 
 <img width="1803" height="782" alt="Captura de tela 2026-12-16 103605" src="https://github.com/user-attachments/assets/64b783c8-d158-4bfe-9e75-bf89c3f5e4b7" />
+<img width="1362" height="328" alt="Captura de tela 2026-12-16 113141" src="https://github.com/user-attachments/assets/b2429c8c-d485-4f9c-8b31-ff5f9731f992" />
 
 ---
 
