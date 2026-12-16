@@ -56,7 +56,7 @@ Para validar a legitimidade do site acessado, a URL completa (`https://www.win-r
 * **Detecção:** **0 de 93** fornecedores de segurança classificaram a URL como maliciosa (100% limpa).
 * **Categorização e Histórico:** Classificada oficialmente como *Computadores e Software / Tecnologia da Informação* (BitDefender, Sophos, Forcepoint, Google), correspondente à página legítima de pós-download do utilitário **WinRAR**.
 
-![Análise VirusTotal](COLE_AQUI_O_LINK_DO_PRINT_DO_VIRUSTOTAL)
+<img width="1907" height="962" alt="Captura de tela 2026-12-16 114141" src="https://github.com/user-attachments/assets/d0967ff3-6bb3-4356-a8ba-08a94358e98d" />
 
 > [!NOTE]
 > O alerta foi disparado preventivamente pelo Proxy porque a URL contém parâmetros relacionados ao download de um executável de instalação (`Version=32bit`), mas a verificação de reputação e a análise do processo de origem confirmaram tratar-se do site oficial do WinRAR.
@@ -87,8 +87,9 @@ Com a comprovação de que o acesso à URL oficial do WinRAR representa uma ativ
 | **Endereço IP** | `51.195.68.163` | Servidor oficial hospedeiro do WinRAR |
 
 ---
-
-![Fechamento Playbook SOC119](COLE_AQUI_O_LINK_DO_PRINT_DO_FECHAMENTO)
+<img width="1591" height="842" alt="Captura de tela 2026-12-16 115336" src="https://github.com/user-attachments/assets/3d2d98a6-56e0-4e92-a719-8103d7a90449" />
+<img width="1551" height="816" alt="Captura de tela 2026-12-16 115359" src="https://github.com/user-attachments/assets/86795524-25f9-4516-96b2-1846e3ffdd7b" />
+<img width="1555" height="772" alt="Captura de tela 2026-12-16 115413" src="https://github.com/user-attachments/assets/72625de3-0c23-4c3f-af69-a3529962ce33" />
 
 > [!IMPORTANT]
 > **Resumo da Investigação (SOC119 - EventID 83):**
