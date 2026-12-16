@@ -44,7 +44,8 @@ Na aba **Gerenciamento de Logs** (`LetsDefend > Gerenciamento de Logs`), filtrei
 * **Requisição HTTP:** Método `GET` para a URL `https://www.win-rar.com/postdownload.html?&L=0&Version=32bit`, com ação `Permitido`.
 * **Conclusão de rede:** O tráfego foi gerado manualmente pela própria usuária navegando pelo Google Chrome, sem indícios de scripts ocultos, PowerShell ou automação maliciosa.
 
-![Gerenciamento de Logs Proxy](COLE_AQUI_O_LINK_DO_PRINT_DO_LOG_BRUTO)
+<img width="1880" height="552" alt="Captura de tela 2026-12-16 113525" src="https://github.com/user-attachments/assets/b1586070-ab7f-42eb-8145-0dbc117e5121" />
+<img width="613" height="383" alt="Captura de tela 2026-12-16 113617" src="https://github.com/user-attachments/assets/7daa64c1-850f-4d48-9615-9e287150785f" />
 
 ---
 
