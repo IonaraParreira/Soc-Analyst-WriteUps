@@ -1,6 +1,7 @@
 # Relatório SOC119 — Proxy: Arquivo executável malicioso detectado (ID do evento: 83)
 
-![Alerta SOC119](COLE_AQUI_O_LINK_DO_PRINT_DO_ALERTA_INICIAL)
+<img width="1570" height="647" alt="Captura de tela 2026-12-16 101439" src="https://github.com/user-attachments/assets/ffd2b932-7d86-4bdf-b5a0-600699b3f9d7" />
+
 
 ## 📋 Resumo do Alerta
 
