@@ -37,7 +37,7 @@ Ao assumir o alerta na fila de monitoramento (`LetsDefend > Monitoramento > Cana
 
 ### 2. Correlação de Logs de Rede (Proxy)
 
-Na aba **Gerenciamento de Logs** (`LetsDefend > Gerenciamento de Logs`), filtrei pelo IP interno `172.16.17.5` para examinar o registro bruto da comunicação capturada pelo Proxy na data do incidente (`2021-03-21 07:02:24`):
+Na aba **Gerenciamento de Logs** (`LetsDefend > Gerenciamento de Logs > CRU > Registro Bruto`), filtrei pelo IP interno `172.16.17.5` para examinar o registro bruto da comunicação capturada pelo Proxy na data do incidente (`2021-03-21 07:02:24`):
 
 * **Origem e Destino:** `172.16.17.5:43213` $\rightarrow$ `51.195.68.163:443` (HTTPS).
 * **Processo Origem:** `chrome.exe`, iniciado pelo processo pai legítimo do sistema operacional `explorer.exe` (MD5 `8b88ebbb05a0e56b7dcc708498c02b3e`).
