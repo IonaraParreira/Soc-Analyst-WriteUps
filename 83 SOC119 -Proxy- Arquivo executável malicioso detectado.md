@@ -1,1 +1,102 @@
-Elaborando
+# Relatório SOC119 — Proxy: Arquivo executável malicioso detectado (ID do evento: 83)
+
+![Alerta SOC119](COLE_AQUI_O_LINK_DO_PRINT_DO_ALERTA_INICIAL)
+
+## 📋 Resumo do Alerta
+
+| Campo | Detalhe |
+| :--- | :--- |
+| **ID do Evento** | `83` |
+| **Regra / Alerta** | `SOC119 - Proxy - Arquivo executável malicioso detectado` |
+| **Gravidade** | Média |
+| **Data/Hora do Evento** | `2021-03-21 13:02:11+03:00` |
+| **Host Afetado** | `SusieHost` ( `172.16.17.5` ) |
+| **Usuário Principal** | `Susie` |
+| **URL Solicitada** | `https://www.win-rar.com/postdownload.html?&L=0&Version=32bit` |
+| **Domínio / IP de Destino** | `win-rar.com` ( `51.195.68.163` ) |
+| **Ação Inicial do Dispositivo** | Permitido ( *Allowed* ) |
+| **Técnica MITRE ATT&CK** | `T1204` — Execução pelo Usuário (*User Execution*) |
+| **Veredito Final** | Falso Positivo |
+
+---
+
+## 🔍 Passo a Passo da Investigação
+
+### 1. Triagem Inicial e Análise do Endpoint
+
+Ao assumir o alerta na fila de monitoramento (`LetsDefend > Monitoramento > Canal de Investigação`), o primeiro passo foi inspecionar o host de origem (`SusieHost` — `172.16.17.5`) na aba **Segurança de Endpoint**:
+
+* O sistema operacional identificado foi **Windows 10 (64 bits)**, associado ao usuário principal `Susie2020` no domínio `LetsDefend`.
+* Nas abas **Processos** e **Histórico do navegador** (`LetsDefend > Segurança de Endpoint > SusieHost`), o agente local constava como **`Agent Down`**, sem registros de processos ativos ou histórico de navegação capturados localmente.
+* Diante da indisponibilidade do agente no endpoint, a investigação prosseguiu pela correlação de logs de rede e inteligência de ameaças.
+
+![Endpoint SusieHost](COLE_AQUI_O_LINK_DO_PRINT_DO_ENDPOINT)
+
+---
+
+### 2. Correlação de Logs de Rede (Proxy)
+
+Na aba **Gerenciamento de Logs** (`LetsDefend > Gerenciamento de Logs`), filtrei pelo IP interno `172.16.17.5` para examinar o registro bruto da comunicação capturada pelo Proxy na data do incidente (`2021-03-21 07:02:24`):
+
+* **Origem e Destino:** `172.16.17.5:43213` $\rightarrow$ `51.195.68.163:443` (HTTPS).
+* **Processo Origem:** `chrome.exe`, iniciado pelo processo pai legítimo do sistema operacional `explorer.exe` (MD5 `8b88ebbb05a0e56b7dcc708498c02b3e`).
+* **Requisição HTTP:** Método `GET` para a URL `https://www.win-rar.com/postdownload.html?&L=0&Version=32bit`, com ação `Permitido`.
+* **Conclusão de rede:** O tráfego foi gerado manualmente pela própria usuária navegando pelo Google Chrome, sem indícios de scripts ocultos, PowerShell ou automação maliciosa.
+
+![Gerenciamento de Logs Proxy](COLE_AQUI_O_LINK_DO_PRINT_DO_LOG_BRUTO)
+
+---
+
+### 3. Análise de Inteligência de Ameaças (VirusTotal)
+
+Para validar a legitimidade do site acessado, a URL completa (`https://www.win-rar.com/postdownload.html?&L=0&Version=32bit`), o domínio `www.win-rar.com` e o IP de serviço `51.195.68.163` foram submetidos ao **VirusTotal**:
+
+* **Detecção:** **0 de 93** fornecedores de segurança classificaram a URL como maliciosa (100% limpa).
+* **Categorização e Histórico:** Classificada oficialmente como *Computadores e Software / Tecnologia da Informação* (BitDefender, Sophos, Forcepoint, Google), correspondente à página legítima de pós-download do utilitário **WinRAR**.
+
+![Análise VirusTotal](COLE_AQUI_O_LINK_DO_PRINT_DO_VIRUSTOTAL)
+
+> [!NOTE]
+> O alerta foi disparado preventivamente pelo Proxy porque a URL contém parâmetros relacionados ao download de um executável de instalação (`Version=32bit`), mas a verificação de reputação e a análise do processo de origem confirmaram tratar-se do site oficial do WinRAR.
+
+> [!WARNING]
+> * **Falso Positivo:** É quando uma ferramenta de segurança dispara um alerta para uma atividade legítima e segura (neste caso, o download do WinRAR no site oficial).
+> * **Proxy:** É o servidor intermediário que controla e registra o acesso à internet dos usuários dentro da rede corporativa.
+> * **Agente Down (*Agent Down*):** Indica que o sensor de monitoramento local estava offline no endpoint no momento do evento, exigindo que o analista valide o incidente pelos logs de rede (Proxy/Firewall).
+> * **Processo Pai (`explorer.exe` $\rightarrow$ `chrome.exe`):** Mostra que o navegador foi aberto diretamente pela interface gráfica do Windows pelo próprio usuário, descartando execução automatizada por malware.
+
+---
+
+## 🚨 Contenção e Resposta a Incidentes
+
+Com a comprovação de que o acesso à URL oficial do WinRAR representa uma atividade benigna (**Falso Positivo**), executei o seguinte procedimento:
+
+1. **Avaliação de Isolamento do Host:** O isolamento de rede (*Host Containment*) no endpoint `SusieHost` (`172.16.17.5`) foi dispensado, pois não houve ameaça nem comprometimento.
+2. **Documentação de Artefatos:** A URL, o domínio e o IP analisados foram registrados no Playbook como indicadores legítimos para manter rastreabilidade da triagem.
+
+---
+
+## 📌 Artefatos Analisados (Benignos / Falso Positivo)
+
+| Tipo | Valor | Descrição / Contexto |
+| :--- | :--- | :--- |
+| **URL** | `https://www.win-rar.com/postdownload.html?&L=0&Version=32bit` | Página oficial de pós-download do WinRAR (VirusTotal: 0/93) |
+| **Domínio** | `win-rar.com` | Domínio oficial do software WinRAR — Falso Positivo |
+| **Endereço IP** | `51.195.68.163` | Servidor oficial hospedeiro do WinRAR |
+
+---
+
+![Fechamento Playbook SOC119](COLE_AQUI_O_LINK_DO_PRINT_DO_FECHAMENTO)
+
+> [!IMPORTANT]
+> **Resumo da Investigação (SOC119 - EventID 83):**
+> * **Status:** Falso Positivo (`100%` de acerto no Playbook).
+> * **Host e Usuário:** `SusieHost` (`172.16.17.5`), usuária `Susie`.
+> * **Atividade Identificada:** Acesso legítimo via `chrome.exe` (processo pai `explorer.exe`) à página oficial de pós-download do WinRAR (`https://www.win-rar.com/postdownload.html?&L=0&Version=32bit`).
+> * **Reputação:** URL, domínio (`win-rar.com`) e IP (`51.195.68.163`) validados no VirusTotal com **0/93 detecções**.
+> * **Ação Tomada:** Alerta encerrado como Falso Positivo sem necessidade de contenção.
+
+> [!CAUTION]
+> **Recomendações**
+> * **Verificação do Agente EDR:** Verificar o motivo do status `Agent Down` no endpoint `SusieHost` (`172.16.17.5`) e restabelecer o serviço para garantir telemetria completa de processos e histórico local.
+> * **Ajuste Fino de Regras (Tuning):** Avaliar a criação de exceção controlada ou ajuste de severidade no Proxy para downloads provenientes do domínio oficial `win-rar.com` (ou padronizar a distribuição do WinRAR via catálogo interno de software aprovado).
