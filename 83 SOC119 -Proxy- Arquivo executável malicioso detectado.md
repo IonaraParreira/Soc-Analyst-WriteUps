@@ -91,8 +91,6 @@ Com a comprovação de que o acesso à URL oficial do WinRAR representa uma ativ
 <img width="1579" height="672" alt="Captura de tela 2026-12-16 115336" src="https://github.com/user-attachments/assets/e3a16762-3228-47e1-9c3f-968bdaea4f82" />
 <img width="1551" height="322" alt="Captura de tela 2026-12-16 115359" src="https://github.com/user-attachments/assets/18003376-e0f3-4f83-bf1f-cfa8f7c226e9" />
 <img width="1555" height="291" alt="Captura de tela 2026-12-16 115413" src="https://github.com/user-attachments/assets/61fea99b-f385-4322-bb4c-6d910febd899" />
-<img width="1670" height="837" alt="Captura de tela 2026-12-16 123325" src="https://github.com/user-attachments/assets/334e465e-2935-4a3e-94a9-84bc45a47e80" />
-<img width="1672" height="380" alt="Captura de tela 2026-12-16 123336" src="https://github.com/user-attachments/assets/24891974-1af8-477b-8630-257137bfe0a9" />
 
 
 > [!IMPORTANT]
