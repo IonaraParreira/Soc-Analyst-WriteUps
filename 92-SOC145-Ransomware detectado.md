@@ -48,6 +48,7 @@ Para verificar a reputação do binário `ab.exe`, o hash MD5 `0b486fe0503524cfe
   * **Tipo de Arquivo:** `Win32 EXE` (`775,50 KB`), com comportamentos típicos de evasão e reconhecimento (`calls-wmi`, `detectar-depurar-ambiente`, `verifica-bus-usb`, `verifica-adaptadores-de-rede`).
 
 <img width="1911" height="960" alt="Captura de tela 2026-12-17 154201" src="https://github.com/user-attachments/assets/93285663-ad78-4b48-910c-f2a3714facec" />
+<img width="1917" height="865" alt="Captura de tela 2026-12-17 154216" src="https://github.com/user-attachments/assets/00d15e7e-7daf-4425-99d3-236273c7b483" />
 
 ---
 
@@ -60,7 +61,10 @@ Na aba **Gerenciamento de Logs** (`LetsDefend > Gerenciamento de Logs`), filtrei
   * **`2021-04-04 17:10:10` (Proxy):** O processo `powershell.exe` (iniciado pelo documento pai **`BAL_GB9684140238GE.doc`**, MD5 `ac596d282e2f9b1501d66fce5a451f00`) realizou uma requisição `GET` externa para `http://thuening.de/cgi-bin/uo9wm/` (`192.64.119.190:80`), com ação **Permitida**.
   * **`2020-08-29 17:09:22` (Proxy):** O processo `chrome.exe` (iniciado pelo processo pai `explorer.exe`, MD5 `8b88ebbb05a0e56b7dcc708498c02b3e`) realizou uma requisição `GET` para `http://nuangaybantiep.xyz` (`81.169.145.105:80`), com ação **Permitido**.
 
-![Correlação Logs Proxy](COLE_AQUI_O_LINK_DO_PRINT_DOS_LOGS_FILTRADOS)
+<img width="1917" height="832" alt="Captura de tela 2026-12-17 155920" src="https://github.com/user-attachments/assets/b18281b3-da5d-4031-a10d-38854b40c567" />
+<img width="632" height="341" alt="Captura de tela 2026-12-17 160221" src="https://github.com/user-attachments/assets/1152b6dd-731f-4c7f-87a3-6348263878bb" />
+<img width="661" height="351" alt="Captura de tela 2026-12-17 160239" src="https://github.com/user-attachments/assets/da922709-3fda-4750-b8b4-4eb0b78326ca" />
+
 
 > [!NOTE]
 > A ausência de logs de rede na data exata do alerta (`2021-05-23`) não descarta a infecção. Como o hash MD5 `0b486fe0503524cfe4726a4022fa6a68` foi amplamente classificado como **Ransomware Avaddon** (`43/53` no VirusTotal) e a ação do dispositivo foi **Permitido**, o incidente é confirmado como **Verdadeiro Positivo**.
@@ -79,7 +83,7 @@ Com a comprovação de que o executável `ab.exe` é o **Ransomware Avaddon** (*
 1. **Contenção do Endpoint:** Ativei imediatamente o isolamento de rede (**`Host Contained`**) no endpoint `MarkPRD` (`172.16.17.88`) pela aba **Segurança de Endpoint** para impedir movimentação lateral e exfiltração/comunicação externa.
 2. **Registro de Artefatos:** Os hashes do ransomware (`MD5`, `SHA-1` e `SHA-256`), o IP do host comprometido e os IOCs correlacionados dos logs de Proxy foram documentados no Playbook para bloqueio e monitoramento contínuo.
 
-![Contenção MarkPRD](COLE_AQUI_O_LINK_DO_PRINT_DA_CONTENCAO)
+<img width="1880" height="866" alt="Captura de tela 2026-12-17 160038" src="https://github.com/user-attachments/assets/e4bd54d2-2626-463a-be81-7ec6c85f46a6" />
 
 ---
 
@@ -96,8 +100,9 @@ Com a comprovação de que o executável `ab.exe` é o **Ransomware Avaddon** (*
 | **URL** | `http://nuangaybantiep.xyz` | URL suspeita acessada por `chrome.exe` no host `MarkPRD` (Proxy anterior) |
 
 ---
-
-![Fechamento Playbook SOC145](COLE_AQUI_O_LINK_DO_PRINT_DO_FECHAMENTO)
+<img width="1526" height="702" alt="Captura de tela 2026-12-17 162350" src="https://github.com/user-attachments/assets/9e952fb9-f734-4052-97a1-5ec1f969da79" />
+<img width="1513" height="701" alt="Captura de tela 2026-12-17 162411" src="https://github.com/user-attachments/assets/4e064595-599e-46ed-a76f-2ae9ba7af7c6" />
+<img width="1430" height="336" alt="Captura de tela 2026-12-17 162423" src="https://github.com/user-attachments/assets/17b6dae5-db14-4f41-b222-3adc14a56e96" />
 
 > [!IMPORTANT]
 > **Resumo da Investigação (SOC145 - EventID 92):**
