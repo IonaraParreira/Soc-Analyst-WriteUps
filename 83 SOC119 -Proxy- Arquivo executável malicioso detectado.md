@@ -34,6 +34,11 @@ Ao assumir o alerta na fila de monitoramento (`LetsDefend > Monitoramento > Cana
 <img width="1803" height="782" alt="Captura de tela 2026-12-16 103605" src="https://github.com/user-attachments/assets/64b783c8-d158-4bfe-9e75-bf89c3f5e4b7" />
 <img width="1362" height="328" alt="Captura de tela 2026-12-16 113141" src="https://github.com/user-attachments/assets/b2429c8c-d485-4f9c-8b31-ff5f9731f992" />
 
+> [!NOTE]
+> **Por que o Indicador de Ameaça foi classificado como `Outro` no Playbook?**
+> * Como o alerta foi disparado por uma regra de **Proxy** sobre uma solicitação para a página oficial de download do WinRAR (`https://www.win-rar.com/postdownload.html?&L=0&Version=32bit`, IP `51.195.68.163`) — posteriormente confirmada como **Falso Positivo** —, as demais opções do Playbook não se aplicam diretamente: não se trata de tráfego de saída desconhecido ou inesperado, não há indício de mau funcionamento/desativação do antivírus, e tampouco serviço malicioso configurado na inicialização automática do sistema.
+> * Por ser uma detecção de URL/download via Proxy descartada como legítima, a opção **`Outro`** é a que representa com maior precisão a triagem deste incidente.
+
 ---
 
 ### 2. Correlação de Logs de Rede (Proxy)
