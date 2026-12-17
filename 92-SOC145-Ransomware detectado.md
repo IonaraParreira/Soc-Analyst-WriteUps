@@ -32,6 +32,11 @@ Ao assumir o alerta na fila de monitoramento (`LetsDefend > Monitoramento > Cana
 * O campo **Ação do dispositivo** constava como **`Permitido`**, indicando que o arquivo **não** foi bloqueado nem colocado em quarentena automaticamente pela solução de proteção do endpoint.
 * Na aba **Segurança de Endpoint**, identifiquei o host **`MarkPRD`** (`Windows 10`, `64 bits`, domínio `VamosDefender`, usuário principal `MarkGuna`), com a contenção inicialmente **desativada**.
 
+> [!NOTE]
+> **Por que o Indicador de Ameaça foi classificado como `Outro` no Playbook?**
+> * As demais opções do Playbook não descrevem diretamente a evidência encontrada neste alerta: não há indício de persistência na inicialização automática do sistema, nem evidência de desativação ou mau funcionamento do antivírus, e tampouco registros de tráfego de saída na data exata do alerta (`2021-05-23`).
+> * Como o evento foi disparado pela execução direta de um **Ransomware** (`ab.exe` / `avaddon`, detectado por `43/53` motores no VirusTotal) com ação **`Permitido`**, a opção **`Outro`** é a que representa com maior precisão a natureza do incidente.
+
 ---
 
 ### 2. Análise de Inteligência de Ameaças (VirusTotal)
