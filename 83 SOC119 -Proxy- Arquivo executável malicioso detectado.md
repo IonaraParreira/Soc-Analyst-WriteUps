@@ -33,6 +33,7 @@ Ao assumir o alerta na fila de monitoramento (`LetsDefend > Monitoramento > Cana
 
 <img width="1803" height="782" alt="Captura de tela 2026-12-16 103605" src="https://github.com/user-attachments/assets/64b783c8-d158-4bfe-9e75-bf89c3f5e4b7" />
 <img width="1362" height="328" alt="Captura de tela 2026-12-16 113141" src="https://github.com/user-attachments/assets/b2429c8c-d485-4f9c-8b31-ff5f9731f992" />
+<br></br>
 
 > [!NOTE]
 > **Por que o Indicador de Ameaça foi classificado como `Outro` no Playbook?**
