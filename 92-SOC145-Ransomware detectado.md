@@ -28,7 +28,7 @@
 
 Ao assumir o alerta na fila de monitoramento (`LetsDefend > Monitoramento > Canal de Investigação`), verifiquei os metadados do evento `92`:
 
-* O arquivo executável **`ab.exe`** (`775,50 KB`, MD5 `0b486fe0503524cfe4726a4022fa6a68`) foi identificado no endpoint **`MarkPRD`** (`172.16.17.88`) às `2021-05-23 19:32:16+03:00`.
+* O arquivo executavel **`ab.exe`** (`775,50 KB`, MD5 `0b486fe0503524cfe4726a4022fa6a68`) foi identificado no endpoint **`MarkPRD`** (`172.16.17.88`) às `2021-05-23 19:32:16+03:00`.
 * O campo **Ação do dispositivo** constava como **`Permitido`**, indicando que o arquivo **não** foi bloqueado nem colocado em quarentena automaticamente pela solução de proteção do endpoint.
 * Na aba **Segurança de Endpoint**, identifiquei o host **`MarkPRD`** (`Windows 10`, `64 bits`, domínio `VamosDefender`, usuário principal `MarkGuna`), com a contenção inicialmente **desativada**.
 
