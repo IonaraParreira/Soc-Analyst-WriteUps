@@ -48,9 +48,11 @@ Para validar a reputação da origem, o IP público **`167.99.169.17`** foi pesq
 * **VirusTotal — URL completa (`https://172.16.17.18/search/?q=...`):** retornou **`0/93`** e `Erro ()` com categoria **`endereços IP privados`**, pois ferramentas públicas não têm acesso a redes internas (RFC 1918).
 * **Threat Intel (LetsDefend):** Nenhum registro encontrado para o IP/URL (bases como *URLhaus* costumam focar em ameaças mais recentes e URLs públicas de download de malware).
 
-![Print do VirusTotal - IP 167.99.169.17](cole-aqui-o-print-do-virustotal-ip.png)
+<img width="1906" height="907" alt="Captura de tela 2026-12-29 141313" src="https://github.com/user-attachments/assets/26b47048-efb7-4882-acb9-5018ab8680a4" />
+<img width="1897" height="913" alt="Captura de tela 2026-12-29 141332" src="https://github.com/user-attachments/assets/120e2a89-c277-48a7-ab47-2d9de9082fc5" />
+<img width="1891" height="891" alt="Captura de tela 2026-12-29 141416" src="https://github.com/user-attachments/assets/de2293da-5d97-4ec0-a275-42b86028d8cf" />
+<img width="1893" height="910" alt="Captura de tela 2026-12-29 141434" src="https://github.com/user-attachments/assets/dac935f6-d242-41a0-abed-a9c5179f37a7" />
 
-![Print do VirusTotal - URL com IP Privado](cole-aqui-o-print-do-virustotal-url.png)
 
 > [!WARNING]
 > **Baixa detecção no VirusTotal ou lista de Threat Intel vazia não inocenta o alerta!**
