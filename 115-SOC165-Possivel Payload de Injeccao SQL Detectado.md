@@ -102,7 +102,10 @@ Com a confirmação de que se trata de um ataque real de **SQL Injection** prove
 | **URL** | `https://172.16.17.18/search/?q=%22%20OR%201%20%3D%201%20--%20-` | Payload de SQL Injection (`" OR 1 = 1 -- -`), HTTP 500 |
 | **User-Agent** | `Mozilla/5.0 (Windows NT 6.1; WOW64; rv:40.0) Gecko/20100101 Firefox/40.1` | Agente reportado na requisição maliciosa |
 
-![Print do Encerramento do Alerta SOC165](cole-aqui-o-print-do-alerta-fechado.png)
+<img width="1556" height="738" alt="Captura de tela 2026-12-29 155528" src="https://github.com/user-attachments/assets/812f8ee3-2431-4b8e-a2b3-4dbfed12195d" />
+<img width="1520" height="560" alt="Captura de tela 2026-12-29 155543" src="https://github.com/user-attachments/assets/62822872-f504-4829-b7b1-ee2d53951556" />
+<img width="1518" height="723" alt="Captura de tela 2026-12-29 155608" src="https://github.com/user-attachments/assets/f0c699f8-a835-4835-a3d7-1b666cdc674f" />
+<img width="1347" height="325" alt="Captura de tela 2026-12-29 155619" src="https://github.com/user-attachments/assets/98214606-570c-40c9-afce-8b91fa8fa7d8" />
 
 ---
 
