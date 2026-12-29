@@ -1,70 +1,123 @@
-# Investigação de Alerta: SOC165 - Possível Payload de Injeção SQL Detectado
+# Relatório SOC165 — Possível Payload de Injeção SQL Detectado (ID do evento: 115)
 
-**Plataforma:** LetsDefend  
-**Data do Alerta:** 25/02/2022 11:34:32 (+03:00)  
-**Alert ID / Event ID:** 115  
-**Severidade:** Alta  
-**Dificuldade:** Média  
-**Técnica MITRE ATT&CK:** T1190 (Exploit Public-Facing Application)  
-**Veredito:** Verdadeiro Positivo (True Positive) — Ataque não bem-sucedido  
+![Print do Alerta SOC165](cole-aqui-o-print-do-alerta-soc165.png)
 
----
+## 📋 Resumo do Alerta
 
-## 1. Visão Geral e Envolvidos
-* **Origem (Source IP):** `167.99.169.17` (IP Público / Externo)
-* **Destino (Destination IP):** `172.16.17.18` (IP Privado / Interno — `WebServer1001`)
-* **Porta de Destino:** `443` (HTTPS)
-* **Direção do Tráfego:** Inbound (Internet → Rede da Empresa)
-* **Ação do Dispositivo:** Permitida (*Allowed*)
-* **Método HTTP:** `GET`
-
----
-
-## 2. Análise Técnica e Evidências
-
-### 2.1. Reputação e Threat Intelligence
-* **IP de origem (`167.99.169.17`):**
-  * **VirusTotal:** 2/92 detecções (BitDefender e Dados G marcaram como *Phishing*; alphaMountain.ai como *Suspeito*).
-  * **Provedor / ASN:** DigitalOcean, LLC (`AS 14061`) — EUA.
-* **IP de destino (`172.16.17.18`):** Endereço privado (RFC 1918), pertencente ao servidor interno `WebServer1001` (`letsdefend.local`, Windows Server 2019). *Não avaliável em ferramentas públicas como o VirusTotal.*
-
-### 2.2. Análise da URL (Decodificação)
-* **URL Original:**  
-  `https://172.16.17.18/search/?q=%22%20OR%201%20%3D%201%20--%20-`
-* **URL Decodificada (URL Decode):**  
-  `https://172.16.17.18/search/?q=" OR 1 = 1 -- -`
-* **Constatação:** Presença clara de payload clássico de **SQL Injection** (`" OR 1 = 1 -- -`) visando manipular a consulta ao banco de dados no campo de busca.
-
-### 2.3. Análise de Logs e Impacto
-Foram identificadas 6 requisições seguidas do IP `167.99.169.17` para o `WebServer1001` na porta `443`. Comparando os registros brutos:
-* **Requisição normal (`/`):** Status HTTP `200 OK` | Tamanho: `3547` bytes.
-* **Requisição maliciosa (`/search/?q=...`):** Status HTTP **`500 Internal Server Error`** | Tamanho: `948` bytes.
-* **Teste planejado?** Não. Nenhum e-mail ou ferramenta de simulação de ataques encontrado.
-
-> **Conclusão de impacto:** Embora o tráfego tenha sido permitido pelo firewall, a resposta `500` com `948` bytes indica que a aplicação retornou erro ao processar o payload, sem evidências de exfiltração de dados ou comprometimento ativo do servidor.
+| Campo | Detalhe |
+| :--- | :--- |
+| **ID do Evento** | `115` |
+| **Regra / Alerta** | `SOC165 - Possível Payload de Injeção SQL Detectado` |
+| **Gravidade** | Alta |
+| **Dificuldade** | Média |
+| **Data/Hora do Evento** | `2022-02-25T11:34:32+03:00` *(25/02/2022 às 11:34:32, UTC+3 — padrão ISO 8601)* |
+| **Origem (Atacante)** | `167.99.169.17` (IP Público — DigitalOcean, AS 14061) |
+| **Destino (Alvo)** | `WebServer1001` (`172.16.17.18:443`) |
+| **Direção do Tráfego** | `Inbound` (Internet → Rede da Empresa) |
+| **Ação Inicial do Dispositivo** | Permitido (*Allowed*) |
+| **Método HTTP** | `GET` |
+| **Técnica MITRE ATT&CK** | `T1190` — *Exploit Public-Facing Application* |
+| **Veredito Final** | Verdadeiro Positivo (*True Positive*) — Ataque não bem-sucedido |
 
 ---
 
-## 3. IOCs (Indicadores de Comprometimento)
-| Tipo | Valor | Observação |
+## 🔍 Passo a Passo da Investigação
+
+### 1. Triagem Inicial e Direção do Tráfego
+
+Ao assumir o alerta na fila de monitoramento (`LetsDefend > Monitoramento > Canal de Investigação`), verifiquei os metadados do evento `115`:
+
+* A requisição partiu do IP público **`167.99.169.17`** com destino ao servidor interno **`WebServer1001`** (`172.16.17.18`, `letsdefend.local`, Windows Server 2019) na porta **`443`** (HTTPS), caracterizando tráfego **`Inbound`** (Internet → Rede da Empresa).
+* O campo **Ação do dispositivo** constava como **`Permitido`**, indicando que o firewall/WAF deixou a requisição chegar ao servidor web.
+* **Verificação de teste planejado:** Não foi encontrado nenhum e-mail na caixa de correio simulada (`Segurança de e-mail`) nem host de ferramentas de simulação (como Verodin, AttackIQ ou Picus) indicando pentest ou atividade programada.
+
+> [!NOTE]
+> **Direção do tráfego ≠ Ação tomada**
+> * **Direção do tráfego:** indica o sentido (`Inbound`: fora → dentro / `Outbound`: dentro → fora / `Interno`: dentro → dentro).
+> * **Ação tomada:** indica o que o equipamento de segurança fez (`Permitido` ou `Bloqueado`).
+
+---
+
+### 2. Análise de Inteligência de Ameaças (VirusTotal e Threat Intel)
+
+Para validar a reputação da origem, o IP público **`167.99.169.17`** foi pesquisado no **VirusTotal** e na aba **Threat Intel** do LetsDefend:
+
+* **VirusTotal — IP (`167.99.169.17`):** `2/92` motores sinalizaram o IP como malicioso (BitDefender e Dados G marcaram como *Phishing*; alphaMountain.ai como *Suspeito*).
+* **Propriedades / Origem:** Hospedado em nuvem da **DigitalOcean, LLC** (`AS 14061`) — EUA.
+* **VirusTotal — URL completa (`https://172.16.17.18/search/?q=...`):** retornou **`0/93`** e `Erro ()` com categoria **`endereços IP privados`**, pois ferramentas públicas não têm acesso a redes internas (RFC 1918).
+* **Threat Intel (LetsDefend):** Nenhum registro encontrado para o IP/URL (bases como *URLhaus* costumam focar em ameaças mais recentes e URLs públicas de download de malware).
+
+![Print do VirusTotal - IP 167.99.169.17](cole-aqui-o-print-do-virustotal-ip.png)
+
+![Print do VirusTotal - URL com IP Privado](cole-aqui-o-print-do-virustotal-url.png)
+
+> [!WARNING]
+> **Baixa detecção no VirusTotal ou lista de Threat Intel vazia não inocenta o alerta!**
+> Atacantes alugam servidores em nuvem e trocam de IP o tempo todo. O que confirma o veredito é sempre o **comportamento observado nos logs**, e não apenas a pontuação das ferramentas de reputação.
+
+---
+
+### 3. Análise da URL (CyberChef) e Logs de Rede
+
+Na aba **Gerenciamento de Logs** (`LetsDefend > Gerenciamento de Logs`), foram identificadas **6 requisições** seguidas do IP `167.99.169.17` para o `WebServer1001` (`172.16.17.18:443`). Ao decodificar a URL suspeita no **CyberChef** (*URL Decode*):
+
+* **URL Original:** `https://172.16.17.18/search/?q=%22%20OR%201%20%3D%201%20--%20-`
+* **URL Decodificada:** `https://172.16.17.18/search/?q=" OR 1 = 1 -- -`
+* **User-Agent:** `Mozilla/5.0 (Windows NT 6.1; WOW64; rv:40.0) Gecko/20100101 Firefox/40.1`
+* **Comparação dos Registros Brutos:**
+  * Requisição normal (`/`): Status HTTP **`200 OK`** | Tamanho: **`3547` bytes**.
+  * Requisição maliciosa (`/search/?q=...`): Status HTTP **`500 Internal Server Error`** | Tamanho: **`948` bytes**.
+
+![Print do CyberChef ou URL Decodificada](cole-aqui-o-print-do-cyberchef.png)
+
+![Print dos Logs Brutos](cole-aqui-o-print-dos-logs-brutos.png)
+
+> [!NOTE]
+> **Por que o ataque não foi bem-sucedido?**
+> O payload `" OR 1 = 1 -- -` é uma tentativa clássica de **SQL Injection** visando manipular a consulta ao banco de dados no campo de busca. Porém, como o servidor respondeu com **Status `500`** (`948` bytes), isso indica que a aplicação quebrou ao processar a consulta, **sem evidência de exfiltração de dados** ou comprometimento ativo do servidor.
+
+---
+
+## 🚨 Contenção e Resposta a Incidentes
+
+Com a confirmação de que se trata de um ataque real de **SQL Injection** proveniente da internet, porém **não bem-sucedido**, segui o seguinte procedimento no Playbook:
+
+1. **Avaliação de Contenção:** O isolamento (`Host Containment`) do endpoint **`WebServer1001` (`172.16.17.18`)** foi dispensado, pois não houve sinal de comprometimento ativo.
+2. **Escalonamento N2:** **Não necessário** — pelos critérios do playbook, ataques provenientes da Internet que não obtiveram sucesso não exigem escalonamento para o Nível 2.
+3. **Registro de Artefatos (IOCs):** Os indicadores maliciosos foram documentados no Playbook para bloqueio e referência futura da equipe.
+
+---
+
+## 📌 Artefatos Analisados (IOCs Maliciosos)
+
+| Tipo | Valor | Descrição / Contexto |
 | :--- | :--- | :--- |
-| **IP** | `167.99.169.17` | IP público de origem (DigitalOcean) |
-| **URL** | `https://172.16.17.18/search/?q=%22%20OR%201%20%3D%201%20--%20-` | Payload SQLi (`" OR 1 = 1 -- -`) |
-| **User-Agent** | `Mozilla/5.0 (Windows NT 6.1; WOW64; rv:40.0) Gecko/20100101 Firefox/40.1` | Navegador/agente reportado no ataque |
+| **Endereço IP** | `167.99.169.17` | IP público de origem (DigitalOcean) que enviou o payload |
+| **URL** | `https://172.16.17.18/search/?q=%22%20OR%201%20%3D%201%20--%20-` | Payload de SQL Injection (`" OR 1 = 1 -- -`), HTTP 500 |
+| **User-Agent** | `Mozilla/5.0 (Windows NT 6.1; WOW64; rv:40.0) Gecko/20100101 Firefox/40.1` | Agente reportado na requisição maliciosa |
+
+![Print do Encerramento do Alerta SOC165](cole-aqui-o-print-do-alerta-fechado.png)
 
 ---
 
-## 4. Ações Tomadas e Recomendações
-* **Contenção (Endpoint):** Não necessária no momento (sem sinais de comprometimento ativo no `WebServer1001`).
-* **Bloqueio de rede:** Recomenda-se bloquear o IP `167.99.169.17` no firewall/WAF.
-* **Correção na aplicação:** Sanitizar o parâmetro de entrada na rota `/search/` (utilização de consultas parametrizadas / *prepared statements*).
-* **Defesa em profundidade:** Ajustar regras do WAF para bloquear payloads de SQL Injection antes que alcancem o servidor web.
-* **Escalonamento N2:** Não necessário (pelos critérios do playbook, ataques provenientes da Internet que não tiveram sucesso não exigem escalonamento para o Nível 2).
+## 📝 Lições Aprendidas
 
----
+* **Nem todo alerta tem hash:** ataques web costumam deixar o rastro direto na **URL/payload**.
+* **Reputação baixa não significa inofensivo:** `2/92` no VirusTotal (ou lista vazia no Threat Intel) não inocenta um alerta — o que define o veredito é o **comportamento nos logs**.
+* **Direção ≠ Ação:** *Inbound/Outbound/Interno* indica o sentido do tráfego; *Permitido/Bloqueado* indica a ação do dispositivo de segurança.
+* **IPs privados não são analisáveis publicamente:** ferramentas como VirusTotal e listas de Threat Intel não avaliam endereços internos (RFC 1918), como `172.16.17.18`.
+* **Leitura rápida de timestamp (ISO 8601):** `2022-02-25T11:34:32+03:00` → separa na letra **`T`** (`Ano-Mês-Dia` | `Hora:Min:Seg` | `Fuso horário`).
 
-## 5. Lições Aprendidas
-* Nem todo alerta tem **hash** (ataques web costumam deixar o rastro direto na URL/payload).
-* Reputação baixa no VirusTotal (`2/92`) **não** significa que o tráfego é inofensivo: o que define o veredito é o **comportamento nos logs**.
-* **Direção do tráfego** (*Inbound/Outbound/Interno*) é diferente de **Ação tomada** (*Permitido/Bloqueado*).
-* Ferramentas públicas como o VirusTotal não conseguem analisar URLs que apontam para **IPs privados**.
+> [!IMPORTANT]
+> **Resumo da Investigação (SOC165 - EventID 115):**
+> * **Status:** Verdadeiro Positivo (*True Positive*) — ataque não bem-sucedido.
+> * **Origem e Alvo:** `167.99.169.17` → `WebServer1001` (`172.16.17.18:443`).
+> * **Vetor de Ataque:** Injeção de SQL (*SQL Injection*) na rota `/search/`.
+> * **Ação Tomada:** Alerta encerrado sem contenção do servidor e sem escalonamento N2.
+
+> [!CAUTION]
+> **Recomendações:**
+> * **Bloqueio de Rede:** Bloquear o IP atacante **`167.99.169.17`** no firewall/WAF.
+> * **Correção no Código:** Sanitizar o parâmetro de entrada na rota `/search/` (utilização de consultas parametrizadas / *prepared statements*).
+> * **Defesa em Profundidade:** Ajustar regras do WAF para bloquear payloads de SQL Injection antes que alcancem o servidor web.
+
