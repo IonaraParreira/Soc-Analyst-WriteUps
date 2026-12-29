@@ -72,6 +72,7 @@ Na aba **Gerenciamento de Logs** (`LetsDefend > Gerenciamento de Logs`), foram i
   * Requisição maliciosa (`/search/?q=...`): Status HTTP **`500 Internal Server Error`** | Tamanho: **`948` bytes**.
 
 <img width="1916" height="971" alt="image" src="https://github.com/user-attachments/assets/ca27f0e7-da70-4183-b563-5b075ad3cd72" />
+<img width="1840" height="737" alt="Captura de tela 2026-12-29 141850" src="https://github.com/user-attachments/assets/1ba27dbf-45f8-4c22-bba3-b9581ee2096b" />
 <img width="1916" height="667" alt="Captura de tela 2026-12-29 141559" src="https://github.com/user-attachments/assets/8754604a-e40e-4bb4-bea4-362651e24e80" />
 <img width="680" height="375" alt="Captura de tela 2026-12-29 141721" src="https://github.com/user-attachments/assets/0673aece-e3a5-4310-8883-7909c622dd88" />
 <img width="680" height="366" alt="Captura de tela 2026-12-29 141740" src="https://github.com/user-attachments/assets/15a8340a-5c25-48ea-b81c-becd70102e5d" />
