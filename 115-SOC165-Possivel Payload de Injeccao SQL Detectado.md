@@ -93,6 +93,8 @@ Com a confirmação de que se trata de um ataque real de **SQL Injection** prove
 2. **Escalonamento N2:** **Não necessário** — pelos critérios do playbook, ataques provenientes da Internet que não obtiveram sucesso não exigem escalonamento para o Nível 2.
 3. **Registro de Artefatos (IOCs):** Os indicadores maliciosos foram documentados no Playbook para bloqueio e referência futura da equipe.
 
+<img width="766" height="667" alt="Captura de tela 2026-12-29 154228" src="https://github.com/user-attachments/assets/61e532da-a550-4d3c-8e54-c4f32f823292" />
+
 ---
 
 ## 📌 Artefatos Analisados (IOCs Maliciosos)
