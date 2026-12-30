@@ -67,6 +67,11 @@ Como o e-mail foi entregue, investiguei a estação de trabalho do usuário **`F
 * **Execução e Comunicação C2 (Firewall):** O binário **`Coffee.exe`** originou tráfego TCP de `172.16.20.151` para o IP externo **`37.120.233.226`** na porta **`3451`** (ação: `Permissão FW`), além de tentativa para `127.0.0.1:3451` (`FW Negar`).
 * **Reconhecimento no Host (Processos):** Entre `13:01:10` e `13:01:30`, o `cmd.exe` disparou comandos clássicos de reconhecimento: **`wmic.exe`**, **`net.exe`**, **`tasklist.exe`**, **`ipconfig.exe`** e **`rota.exe`**.
 
+<img width="1901" height="767" alt="Captura de tela 2026-12-30 174205" src="https://github.com/user-attachments/assets/419e7d2f-6687-4a39-8d8b-29a12b9a74cc" />
+<img width="1912" height="597" alt="Captura de tela 2026-12-30 174944" src="https://github.com/user-attachments/assets/c40a7fa8-7280-4d55-bead-cd49a281c4b2" />
+<img width="1822" height="722" alt="Captura de tela 2026-12-30 175205" src="https://github.com/user-attachments/assets/0abaef5c-0348-4ee1-9164-ac907222b0b5" />
+<img width="1876" height="716" alt="Captura de tela 2026-12-30 175224" src="https://github.com/user-attachments/assets/b3c8574f-5b05-4c76-847b-7f2a1c8bcfb5" />
+
 ![Print do Histórico do Navegador / Log de Proxy do host Félix](COLE_AQUI_O_PRINT_5)
 
 ![Print dos Logs de Firewall e da aba Processos do host Félix](COLE_AQUI_O_PRINT_6)
