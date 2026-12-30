@@ -42,7 +42,10 @@ Ao assumir o alerta na fila de monitoramento, o primeiro passo foi verificar a e
 * A ação final registrada foi **`Permitido`**, indicando que o filtro não bloqueou a mensagem e ela chegou na caixa de entrada do usuário `Felix@letsdefend.io`.
 * No corpo do e-mail foram identificados o link **`"Resgatar agora"`** e o anexo **`free-coffee.zip`**.
 
-![Print do log de Exchange e do e-mail na aba Segurança de E-mail](COLE_AQUI_O_PRINT_3)
+<img width="1847" height="553" alt="Captura de tela 2026-12-30 172743" src="https://github.com/user-attachments/assets/3ae0365b-a559-4724-9175-13ba2e867ff8" />
+<img width="1912" height="622" alt="Captura de tela 2026-12-30 173210" src="https://github.com/user-attachments/assets/daeebf0c-13f9-4e3b-9fde-06355da0e078" />
+<img width="1903" height="727" alt="Captura de tela 2026-12-30 173229" src="https://github.com/user-attachments/assets/d82b08e4-fb4c-4028-8de9-a0e828b99cb5" />
+<img width="1867" height="675" alt="Captura de tela 2026-12-30 173253" src="https://github.com/user-attachments/assets/c68081af-3009-489f-a287-c2005f4a070f" />
 
 ---
 
