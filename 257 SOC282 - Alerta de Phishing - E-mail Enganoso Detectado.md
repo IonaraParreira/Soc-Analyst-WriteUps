@@ -72,9 +72,6 @@ Como o e-mail foi entregue, investiguei a estação de trabalho do usuário **`F
 <img width="1822" height="722" alt="Captura de tela 2026-12-30 175205" src="https://github.com/user-attachments/assets/0abaef5c-0348-4ee1-9164-ac907222b0b5" />
 <img width="1876" height="716" alt="Captura de tela 2026-12-30 175224" src="https://github.com/user-attachments/assets/b3c8574f-5b05-4c76-847b-7f2a1c8bcfb5" />
 
-![Print do Histórico do Navegador / Log de Proxy do host Félix](COLE_AQUI_O_PRINT_5)
-
-![Print dos Logs de Firewall e da aba Processos do host Félix](COLE_AQUI_O_PRINT_6)
 
 > [!NOTE]
 > **Observação**
@@ -97,7 +94,7 @@ Diante da confirmação de interação com o phishing, execução do `Coffee.exe
 2. **Isolamento do Host:** Ativei a chave de **Contenção (`Host Contained`)** no endpoint **`Félix` (`172.16.20.151`)** para interromper o C2 e evitar movimento lateral (mantendo o `Servidor Exchange` `172.16.20.3` online).
 3. **Registro de Artefatos:** Os IoCs identificados foram cadastrados no Playbook para bloqueio preventivo.
 
-![Print da contenção ativada no endpoint Félix (172.16.20.151)](COLE_AQUI_O_PRINT_7)
+<img width="1882" height="672" alt="Captura de tela 2026-12-30 175608" src="https://github.com/user-attachments/assets/7ac20b6a-e5d7-42be-ae8a-789d73f42e4a" />
 
 ---
 
@@ -111,7 +108,10 @@ Diante da confirmação de interação com o phishing, execução do `Coffee.exe
 | Endereço IP | `37.120.233.226` | IP C2 contatado por `Coffee.exe` (porta `3451`) |
 | Endereço URL | `https://files-ld.s3.us-east-2.amazonaws.com/59cbd215-76ea-434d-93ca-4d6aec3bac98-free-coffee.zip` | URL maliciosa usada para baixar o anexo |
 
-![Print do alerta fechado com a pontuação do Playbook](COLE_AQUI_O_PRINT_8)
+<img width="1576" height="692" alt="Captura de tela 2026-12-30 183254" src="https://github.com/user-attachments/assets/a6736fab-54af-46d1-bdad-32b48ed492c1" />
+<img width="1581" height="652" alt="Captura de tela 2026-12-30 183309" src="https://github.com/user-attachments/assets/0f3d08b3-e357-4d2e-bb41-f586fa4e1d19" />
+<img width="1557" height="712" alt="Captura de tela 2026-12-30 183320" src="https://github.com/user-attachments/assets/65856b0d-692f-49fc-9dcf-ce932d113822" />
+<img width="1580" height="707" alt="Captura de tela 2026-12-30 183407" src="https://github.com/user-attachments/assets/b4e5c213-5c5e-4843-9f8e-264d8cb4ae73" />
 
 ---
 
