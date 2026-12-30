@@ -55,7 +55,8 @@ Para confirmar a reputação do servidor remetente, o IP SMTP **`103.80.134.63`*
 * **Detecção:** **`8/92` fornecedores** de segurança sinalizaram o IP como malicioso/phishing (incluindo BitDefender e Fortinet).
 * **Origem / Rede:** `AS 3786` (`LG DACOM Corporation`), localizado na Coreia do Sul (`KR`).
 
-![Print do resultado do VirusTotal para o IP 103.80.134.63](COLE_AQUI_O_PRINT_4)
+<img width="1912" height="877" alt="Captura de tela 2026-12-30 173439" src="https://github.com/user-attachments/assets/24428f6e-1a5b-409d-9a38-5c4012306c39" />
+<img width="1880" height="892" alt="Captura de tela 2026-12-30 173455" src="https://github.com/user-attachments/assets/30ab16a7-8eea-4ff1-a585-40301dc89f7d" />
 
 ---
 
